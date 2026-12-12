@@ -17,8 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class LoadingOverlayMixin {
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void onExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta,
-			CallbackInfo ci) {
+	private void onExtractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (!ModConfig.isEnabled())
 			return;
 		if (AnimatedMojangLogoClient.hasRunOnce && ModConfig.shouldOnlyPlayOnce())
@@ -41,13 +40,13 @@ public class LoadingOverlayMixin {
 
 		if (fadeOut >= 1.0F) {
 			if (self.getMinecraft().gui.screen() != null) {
-				self.getMinecraft().gui.screen().extractRenderStateWithTooltipAndSubtitles(graphics, 0, 0, delta);
+				self.getMinecraft().gui.screen().extractRenderStateWithTooltipAndSubtitles(graphics);
 			} else {
 				self.getMinecraft().gui.hud.extractDeferredSubtitles();
 			}
 			graphics.nextStratum();
 
-			int alpha = Mth.ceil((1.0F - Mth.clamp(fadeOut - 1.0F, 0.0F, 1.0F)) * 255.0F);
+			int alpha = Mth.ceil((1.0F - Math.clamp(fadeOut - 1.0F, 0.0F, 1.0F)) * 255.0F);
 			int bg = (ColorManager.getBackground() & 0x00FFFFFF) | (alpha << 24);
 			graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), bg);
 
@@ -99,7 +98,7 @@ public class LoadingOverlayMixin {
 	@Unique
 	private void smoothProgress(LoadingOverlayAccessor self) {
 		float raw = self.getReload().getActualProgress();
-		self.setCurrentProgress(Mth.clamp(self.getCurrentProgress() * 0.95F + raw * 0.050000012F, 0.0F, 1.0F));
+		self.setCurrentProgress(Math.clamp(self.getCurrentProgress() * 0.95F + raw * 0.050000012F, 0.0F, 1.0F));
 	}
 
 	@Unique
@@ -112,7 +111,7 @@ public class LoadingOverlayMixin {
 		int centerX = w / 2;
 		int barHalfWidth = (int) (Math.min(w * 0.75, h) * 0.25 * 4.0 * 0.5);
 		int barY = (int) (h * 0.8325);
-		float alpha = 1.0F - Mth.clamp(fadeOut, 0.0F, 1.0F);
+		float alpha = 1.0F - Math.clamp(fadeOut, 0.0F, 1.0F);
 
 		drawProgressBar(graphics,
 				centerX - barHalfWidth, barY - 5,

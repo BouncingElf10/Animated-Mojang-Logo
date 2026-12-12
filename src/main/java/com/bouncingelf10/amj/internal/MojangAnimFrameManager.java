@@ -9,8 +9,9 @@ import dev.bouncingelf10.timelesslib.api.clock.TimeSources;
 import dev.bouncingelf10.timelesslib.api.time.Duration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import org.joml.Vector3f;
@@ -104,7 +105,7 @@ public class MojangAnimFrameManager {
 
         AnimatedMojangLogoClient.LOGGER.info("Playing sound and starting Mojang logo animation");
         Minecraft.getInstance().getSoundManager().play(
-                SimpleSoundInstance.forUI(ModSounds.STARTUP, 1.0f)
+                SimpleSoundInstance.forUI(Holder.direct(ModSounds.STARTUP), 1.0f, 0.25f)
         );
     }
 
@@ -130,7 +131,7 @@ public class MojangAnimFrameManager {
 
         Vector3f color = ColorManager.getColorVec(ColorManager.getStudios());
         int tint = ARGB.color(Math.round(opacityStudios * 255f), Math.round(color.x * 255f), Math.round(color.y * 255f), Math.round(color.z * 255f));
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, frameLocation, studiosX, studiosY, 0, 0, studiosWidth, studiosHeight, studiosWidth, studiosHeight, tint);
+        guiGraphics.blit(GuiPipeline.TEXTURED, frameLocation, studiosX, studiosY, 0, 0, studiosWidth, studiosHeight, studiosWidth, studiosHeight, tint);
     }
 
     public static void renderLogo(GuiGraphicsExtractor guiGraphics) {
@@ -144,7 +145,7 @@ public class MojangAnimFrameManager {
 
         Vector3f color = ColorManager.getColorVec(ColorManager.getLogo());
         int tint = ARGB.color(Math.round(opacityLogo * 255f), Math.round(color.x * 255f), Math.round(color.y * 255f), Math.round(color.z * 255f));
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, frameLocation(frame), x, y, 0, 0, renderWidth, renderHeight, renderWidth, renderHeight, tint);
+        guiGraphics.blit(GuiPipeline.TEXTURED, frameLocation(frame), x, y, 0, 0, renderWidth, renderHeight, renderWidth, renderHeight, tint);
     }
 
     public static void stop() {
