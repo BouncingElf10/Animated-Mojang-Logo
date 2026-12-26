@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "animated-mojang-logo",
-  "version": "2.0",
+  "version": "${version}",
   "name": "Animated Mojang Logo",
   "authors": [
     "BouncingElf10"
@@ -27,9 +27,9 @@
   ],
   "depends": {
     "fabricloader": ">=0.16.5",
-    "minecraft": "*",
-    "java": ">=21",
-    "timelesslib": "*",
+    "minecraft": ">=1.19.3 <=1.19.4",
+    "java": ">=17",
+    "timelesslib": ">=2.0.3-",
     "fabric-api": "*"
   }
 }
