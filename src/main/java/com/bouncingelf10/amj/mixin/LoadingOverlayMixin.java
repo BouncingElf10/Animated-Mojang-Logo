@@ -4,6 +4,7 @@ import com.bouncingelf10.amj.AnimatedMojangLogoClient;
 import com.bouncingelf10.amj.config.ModConfig;
 import com.bouncingelf10.amj.internal.ColorManager;
 import com.bouncingelf10.amj.internal.MojangAnimFrameManager;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.util.Mth;
@@ -64,6 +65,16 @@ public class LoadingOverlayMixin {
 				&& MojangAnimFrameManager.areFramesPreloaded()) {
 			renderMojangAnim(graphics);
 		}
+	}
+
+	@Inject(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;setOverlay(Lnet/minecraft/client/gui/screens/Overlay;)V"), cancellable = true)
+	private void onUpdate(DeltaTracker deltaTracker, CallbackInfo ci) {
+		if (!ModConfig.isEnabled())
+			return;
+		if (AnimatedMojangLogoClient.hasRunOnce && ModConfig.shouldOnlyPlayOnce())
+			return;
+		// extractRenderState removes the overlay once the animation is done
+		ci.cancel();
 	}
 
 	@Unique
