@@ -134,6 +134,6 @@ public class LoadingOverlayMixin {
 
 	@Unique
 	private boolean canFinish(LoadingOverlayAccessor self, float fadeIn) {
-		return self.getFadeOutStart() == -1L && self.getReload().isDone() && (!self.getFadeIn() || fadeIn >= 2.0F);
+		return self.getReload().isDone() && (!self.getFadeIn() || fadeIn >= 2.0F);
 	}
 }

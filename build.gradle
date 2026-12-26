@@ -60,7 +60,7 @@ fabricCompat {
 
 publishMods {
     file = tasks.remapJar.archiveFile
-    changelog = "Addressed misc fixes and changed (#34)"
+    changelog = "fixed players without the mod not being able to join your lan world, fixed wrong version showing in mod menu, fixed animation looping forever on 1.21.9 and 1.21.10 with only play once off"
     type = STABLE
     modLoaders.add("fabric")
 
