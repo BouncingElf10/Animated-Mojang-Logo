@@ -40,7 +40,7 @@ minecraftCompat {
 
 publishMods {
     file = tasks.jar.archiveFile
-    changelog = "Addressed misc fixes and changed (#34)"
+    changelog = "fixed players without the mod not being able to join your lan world, fixed wrong version showing in mod menu"
     type = STABLE
     modLoaders.add("fabric")
 
