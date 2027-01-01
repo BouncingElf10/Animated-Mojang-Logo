@@ -30,7 +30,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.16.5",
-    "minecraft": "26.4",
+    "minecraft": ">=26.4 <=26.4.1",
     "java": ">=21",
     "timelesslib": "*",
     "yet_another_config_lib_v3": ">=3.9.12+26.4-fabric",
